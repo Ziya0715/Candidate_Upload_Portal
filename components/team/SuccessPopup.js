@@ -16,7 +16,7 @@ export default function SuccessPopup({ message, onClose }) {
   if (!message) return null;
 
   return (
-    <div className={styles.modal} role="presentation" onClick={onClose}>
+    <div className={`${styles.modal} ${styles.modalTop}`} role="presentation" onClick={onClose}>
       <div
         className={`${styles.dialog} ${styles.successDialog}`}
         role="dialog"

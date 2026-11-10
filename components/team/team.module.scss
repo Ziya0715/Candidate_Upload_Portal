@@ -478,6 +478,14 @@
   background: rgba(22, 24, 23, 0.4);
 }
 
+.modalRaise {
+  z-index: 30;
+}
+
+.modalTop {
+  z-index: 40;
+}
+
 .dialog {
   width: min(720px, 100%);
   max-height: min(86vh, 860px);
@@ -550,6 +558,19 @@
     color: var(--muted);
     font-size: 0.8rem;
   }
+}
+
+.alertActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.alertError {
+  margin: 0 0 10px;
+  color: var(--danger);
+  font-size: 0.85rem;
 }
 
 .dialogCopy {
