@@ -3,13 +3,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: var(--green);
   color: white;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
 
@@ -33,13 +33,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid #b7dfc8;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
   background: white;
-  color: var(--green-dark);
-  font-size: 0.95rem;
+  color: var(--ink);
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
 
@@ -63,13 +63,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid #f0c1bd;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #ead4d1;
   background: white;
   color: var(--danger);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
 

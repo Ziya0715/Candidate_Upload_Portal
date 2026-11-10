@@ -1,14 +1,14 @@
 :root {
-  --green: #169c50;
-  --green-dark: #0e7a3d;
-  --green-soft: #e7f6ee;
-  --ink: #143024;
-  --muted: #5d6f64;
-  --line: #d7e8de;
-  --danger: #b42318;
-  --danger-soft: #fdeceb;
-  --page: #f3faf6;
-  --shadow: 0 12px 32px rgba(20, 48, 36, 0.08);
+  --green: #18a351;
+  --green-dark: #0f7a3a;
+  --green-soft: #e8f8ef;
+  --ink: #163024;
+  --muted: #5a7264;
+  --line: #d5eadc;
+  --danger: #d92d20;
+  --danger-soft: #fff1f0;
+  --page: #f4fbf7;
+  --shadow: 0 8px 24px rgba(22, 120, 60, 0.06);
 }
 
 * {
@@ -22,10 +22,11 @@ body {
 }
 
 body {
-  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
   line-height: 1.5;
+  letter-spacing: -0.011em;
 }
 
 button,

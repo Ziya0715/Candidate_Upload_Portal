@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Logo from '@/components/Logo';
 import { readJson } from '@/lib/readJson';
 import ui from '@/components/ui.module.scss';
 import styles from './login.module.scss';
@@ -39,7 +38,7 @@ export default function LoginForm() {
   return (
     <main className={styles.page}>
       <section className={styles.card}>
-        <Logo large />
+        <img className={styles.logo} src="/taizo-logo.png" alt="Taizo.in" />
         <h1>Sign in</h1>
         <p>Use your email and password. People who open a share link do not need an account.</p>
 

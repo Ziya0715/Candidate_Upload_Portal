@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ui from '@/components/ui.module.scss';
 import { teamFetch } from '@/components/team/client';
+import SuccessPopup from '@/components/team/SuccessPopup';
 import { formatDueTime, todayInKolkata } from '@/lib/taskRules';
 import styles from './diary.module.scss';
 
@@ -211,7 +212,7 @@ export default function DailyDiaryPage() {
         <button className={ui.primary} type="button" onClick={startToday}>+ Write Today&apos;s Note</button>
       </div>
       {error ? <p className={ui.alert}>{error}</p> : null}
-      {notice ? <p className={ui.success}>{notice}</p> : null}
+      <SuccessPopup message={notice} onClose={() => setNotice('')} />
       {writing ? (
         <form ref={formRef} className={styles.panel} onSubmit={save}>
           <div className={styles.formHead}>

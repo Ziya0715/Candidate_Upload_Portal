@@ -13,8 +13,8 @@
   padding: 28px 24px;
   background: white;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  border-radius: 12px;
+  box-shadow: none;
   text-align: center;
 
   h1 {
@@ -26,6 +26,13 @@
     margin: 0 0 8px;
     color: var(--muted);
   }
+}
+
+.logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin-bottom: 4px;
 }
 
 .form {

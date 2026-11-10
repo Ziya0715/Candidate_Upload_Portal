@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import ui from '@/components/ui.module.scss';
 import { teamFetch } from '@/components/team/client';
+import SuccessPopup from '@/components/team/SuccessPopup';
 import styles from '@/components/team/team.module.scss';
 
 export default function SettingsPage() {
@@ -35,9 +36,9 @@ export default function SettingsPage() {
           <label className={styles.field}>New password<input className={styles.control} type="password" value={nextPassword} onChange={(event) => setNextPassword(event.target.value)} required minLength={8} /></label>
         </div>
         {error ? <p className={ui.alert}>{error}</p> : null}
-        {notice ? <p>{notice}</p> : null}
         <button className={ui.primary} type="submit">Save password</button>
       </form>
+      <SuccessPopup message={notice} onClose={() => setNotice('')} />
     </>
   );
 }

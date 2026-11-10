@@ -23,27 +23,46 @@
   height: 100vh;
 }
 
-.brand {
-  display: flex;
+.navClosed {
+  width: 56px;
+  flex-basis: 56px;
+  padding: 12px 8px;
   align-items: center;
-  gap: 10px;
-  padding: 0 8px;
-
-  strong {
-    font-size: 0.95rem;
-    line-height: 1.3;
-  }
 }
 
-.mark {
-  display: inline-grid;
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.navToggle {
+  display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--green);
-  color: white;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+.navToggle:hover {
+  background: var(--green-soft);
+}
+
+.brand {
+  padding: 0 8px;
+}
+
+.logo {
+  display: block;
+  width: 156px;
+  height: auto;
 }
 
 .links {

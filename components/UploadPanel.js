@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ACCEPT_ATTRIBUTE, checkVideo, formatBytes } from '@/lib/fileRules';
 import { uploadVideo } from './putFile';
 import ui from './ui.module.scss';
+import SuccessPopup from '@/components/team/SuccessPopup';
 import styles from './UploadPanel.module.scss';
 
 export default function UploadPanel({ maxBytes, candidateId, onUploaded }) {
@@ -207,7 +208,7 @@ export default function UploadPanel({ maxBytes, candidateId, onUploaded }) {
           {error}
         </p>
       ) : null}
-      {success ? <p className={ui.success}>{success}</p> : null}
+      <SuccessPopup message={success} onClose={() => setSuccess('')} />
 
       {results.length > 0 ? (
         <ul className={styles.queue}>

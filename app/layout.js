@@ -7,6 +7,7 @@ export const metadata = {
   },
   description: 'Staff dashboard for uploading and sharing private videos.',
   robots: { index: false, follow: false },
+  icons: { icon: '/favicon.png' },
 };
 
 export const viewport = {

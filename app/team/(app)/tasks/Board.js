@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import ui from '@/components/ui.module.scss';
 import { PRIORITY_LABELS, STATUS_LABELS, teamFetch } from '@/components/team/client';
+import SuccessPopup from '@/components/team/SuccessPopup';
 import { formatDueDate, formatDueTime, nowInKolkata, todayInKolkata } from '@/lib/taskRules';
 import styles from '@/components/team/team.module.scss';
 
@@ -403,7 +404,7 @@ export default function Board({ actor, mine }) {
         </label>
       </form>
       {error ? <p className={ui.alert}>{error}</p> : null}
-      {notice ? <p>{notice}</p> : null}
+      <SuccessPopup message={notice} onClose={() => setNotice('')} />
       <div className={styles.boardWrap}>
         <div className={styles.board}>
           {COLUMNS.map((column) => {

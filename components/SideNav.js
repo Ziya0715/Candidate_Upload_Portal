@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import ui from './ui.module.scss';
 import styles from './SideNav.module.scss';
@@ -10,43 +11,69 @@ const LINKS = [
   { href: '/dashboard', label: 'Upload desk' },
 ];
 
+const NAV_KEY = 'taizo-nav';
+
+function MenuIcon({ open }) {
+  return open ? (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function SideNav({ username, signingOut, onLogout }) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(true);
+
+  useEffect(() => {
+    if (localStorage.getItem(NAV_KEY) === 'closed') setOpen(false);
+  }, []);
+
+  function toggle() {
+    setOpen((value) => {
+      const next = !value;
+      localStorage.setItem(NAV_KEY, next ? 'open' : 'closed');
+      return next;
+    });
+  }
 
   return (
-    <aside className={styles.nav}>
-      <div className={styles.brand}>
-        <span className={styles.mark} aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22">
-            <rect x="3" y="3.5" width="6.2" height="4.6" rx="1.2" fill="currentColor" />
-            <rect x="14.8" y="3.5" width="6.2" height="4.6" rx="1.2" fill="currentColor" />
-            <rect x="8.9" y="15.9" width="6.2" height="4.6" rx="1.2" fill="currentColor" />
-            <path d="M6.1 8.1v2.6c0 1.2 1 2.2 2.2 2.2h7.4c1.2 0 2.2-1 2.2-2.2V8.1M12 12.9v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </span>
-        <strong>Work Flow</strong>
-      </div>
-      <nav className={styles.links} aria-label="Main">
-        {LINKS.map((link) => {
-          const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={active ? styles.active : styles.link}
-              aria-current={active ? 'page' : undefined}
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </nav>
-      <div className={styles.foot}>
-        <span>{username}</span>
-        <button className={ui.ghost} type="button" onClick={onLogout} disabled={signingOut}>
-          {signingOut ? 'Signing out...' : 'Log out'}
+    <aside className={open ? styles.nav : `${styles.nav} ${styles.navClosed}`}>
+      <div className={styles.navBar}>
+        {open ? <img className={styles.logo} src="/taizo-logo.png" alt="Taizo.in" /> : null}
+        <button className={styles.navToggle} type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={toggle}>
+          <MenuIcon open={open} />
         </button>
       </div>
+      {open ? (
+        <>
+          <nav className={styles.links} aria-label="Main">
+            {LINKS.map((link) => {
+              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={active ? styles.active : styles.link}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className={styles.foot}>
+            <span>{username}</span>
+            <button className={ui.ghost} type="button" onClick={onLogout} disabled={signingOut}>
+              {signingOut ? 'Signing out...' : 'Log out'}
+            </button>
+          </div>
+        </>
+      ) : null}
     </aside>
   );
 }

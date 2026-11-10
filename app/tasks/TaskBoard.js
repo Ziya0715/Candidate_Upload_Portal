@@ -7,6 +7,7 @@ import shell from '@/components/SideNav.module.scss';
 import { readJson } from '@/lib/readJson';
 import { deadlineFor, presentTask, TASK_PRIORITIES, todayInKolkata } from '@/lib/taskRules';
 import ui from '@/components/ui.module.scss';
+import SuccessPopup from '@/components/team/SuccessPopup';
 import TaskCard from './TaskCard';
 import TaskDetail from './TaskDetail';
 import TaskForm from './TaskForm';
@@ -96,12 +97,6 @@ export default function TaskBoard({ username }) {
     const timer = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    if (!notice) return undefined;
-    const timer = setTimeout(() => setNotice(''), 2500);
-    return () => clearTimeout(timer);
-  }, [notice]);
 
   useEffect(() => {
     setPages(EMPTY_PAGES);
@@ -293,7 +288,7 @@ export default function TaskBoard({ username }) {
           </button>
         </div>
 
-        {notice ? <p className={ui.success}>{notice}</p> : null}
+        <SuccessPopup message={notice} onClose={() => setNotice('')} />
         {error ? (
           <p className={ui.alert} role="alert">
             {error}

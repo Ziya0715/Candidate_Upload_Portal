@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import ui from '@/components/ui.module.scss';
 import { teamFetch } from '@/components/team/client';
+import SuccessPopup from '@/components/team/SuccessPopup';
 import styles from '@/components/team/team.module.scss';
 
 const EMPTY = { name: '', description: '', isActive: true };
@@ -13,6 +14,7 @@ export default function TeamsPage() {
   const [form, setForm] = useState(EMPTY);
   const [editing, setEditing] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   function load() {
     teamFetch('/api/team/teams').then((data) => setTeams(data.teams || [])).catch((loadError) => setError(loadError.message));
@@ -31,6 +33,7 @@ export default function TeamsPage() {
       });
       setForm(EMPTY);
       setEditing('');
+      setNotice(editing ? 'Work flow updated.' : 'Work flow created.');
       load();
     } catch (saveError) {
       setError(saveError.message);
@@ -41,6 +44,7 @@ export default function TeamsPage() {
     setError('');
     try {
       await teamFetch(`/api/team/teams/${teamId}`, { method: 'PATCH', body: JSON.stringify({ leaderId }) });
+      setNotice('Work flow leader updated.');
       load();
     } catch (saveError) {
       setError(saveError.message);
@@ -80,6 +84,7 @@ export default function TeamsPage() {
         </div>
         <button className={ui.primary} type="submit">{editing ? 'Save work flow' : 'Create work flow'}</button>
       </form>
+      <SuccessPopup message={notice} onClose={() => setNotice('')} />
     </>
   );
 }
