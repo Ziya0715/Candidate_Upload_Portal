@@ -7,21 +7,25 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "next dev -p 3010",
+    "dev": "next dev",
+    "tunnel": "ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 127.0.0.1:3307:127.0.0.1:3306 root@139.59.252.44",
+    "dev:db": "concurrently -k -n tunnel,app \"npm run tunnel\" \"wait-on tcp:127.0.0.1:3307 && next dev\"",
     "build": "next build",
-    "start": "next start",
-    "team:setup": "node scripts/team-setup.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.901.0",
     "@aws-sdk/s3-presigned-post": "^3.901.0",
     "@aws-sdk/s3-request-presigner": "^3.901.0",
     "bcryptjs": "^3.0.3",
+    "concurrently": "^9.2.5",
+    "cross-env": "^10.1.0",
     "mysql2": "^3.24.6",
     "next": "^15.5.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "sass": "^1.93.2",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "wait-on": "^9.5.1"
   }
 }
